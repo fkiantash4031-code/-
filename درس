@@ -1,0 +1,616 @@
+class stack():
+    def __init__(self, limit=10):
+        self.st = []
+        self.limit = limit
+        
+    def push(self, x):
+        if len(self.st) >= self.limit:
+            print('stack is empty')
+            return -1
+        self.st.append(x)
+        
+    def pop(self):
+        if len(self.st) == 0:
+            print('full')
+            return -1
+        return self.st.pop()
+        
+    def peek(self):
+        if len(self.st) == 0:
+            print('empty')
+            return -1
+        return self.st[-1]
+        
+    def find(self, x):
+        for i in range(len(self.st)):
+            if self.st[i] == x:
+                print(i)
+                return
+                
+    def replace(self, x, y):
+        for i in range(len(self.st)):
+            if self.st[i] == x:
+                self.st[i] = y
+
+# test=stack(10)
+# test.push(34)
+# test.push(76)
+# test.push(23)
+# k=test()
+
+list1 = [1, 2, 3, 4]
+list2 = [10, 11, 12, 13]
+avrage1 = sum(list1)/len(list1)
+avrage2 = sum(list2)/len(list2)
+if avrage1 < avrage2:
+    print(list2)
+elif avrage1 > avrage2:
+    print(list1)
+
+
+class Queue:  # صف
+    def __init__(self, max=100):
+        self.list = [] * max
+        self.front = -1
+        self.rear = -1
+        
+    def insrt(self, x):  # استسنا پر بودن
+        if self.rear >= len(self.list) - 1:  # طول لیست
+            print('Queue if ful')
+            return
+        if self.front == -1:  # استسنا خالی بودن
+            self.front = 0
+            self.rear = 0
+            self.list[0] = x
+            return
+        self.rear += 1  # معمولی
+        self.list[self.rear] = x
+        
+    def Del(self):  # خالی بودن
+        if self.front == -1:
+            print('Queue is empty')
+            return
+        if self.front == self.rear:  # تک عضوی
+            k = self.list[self.front]
+            self.front = -1
+            self.rear = -1
+            return k
+        k = self.list[self.front]  # معمولی
+        self.front += 1
+        return k
+
+
+class c_queue:  # صف حلقوی
+    def __init__(self, max):
+        self.list = [] * max
+        self.front = -1
+        self.rear = -1
+        self.max = max
+        
+    def ins(self, x):  # اضافه کردن
+        if self.front == -1:
+            self.front = 0
+            self.rear = 0
+            self.list[0] = x
+            return
+        if (self.rear + 1) % self.max == self.front:  # پر بودن
+            print('queue is full')
+            return
+        self.rear = (self.rear + 1) % self.max  # پر هست می خوای اضافه کنی
+        self.list[self.rear] = x
+        
+    def Delete(self):  # حذف
+        if self.front == -1:  # خالی بودن
+            print('queue is empty')
+            return
+        if self.rear == self.front:  # تک عضوی
+            k = self.list[self.front]
+            self.front = -1  # منفی یک پیشفرض خالی بودن
+            self.rear = -1
+            return k
+        k = self.list[self.front]  # معمولی
+        self.front = (self.front + 1) % self.max
+        return k
+        
+    def is_empty(self):  # متد خالی بودن اگر خالی فالز اگر پر بود تُرو
+        return self.front == -1
+        
+    def is_full(self):
+        return (self.rear + 1) % self.max == self.front
+        
+    def show_valid(self):  # نشان دادن داده معتبر
+        if self.rear >= self.front:  # داده بین اولی تا آخری)
+            for i in range(self.front, self.rear + 1, 1):
+                print(self.list[i])
+        else:
+            for i in range(self.front, self.max, 1):
+                print(self.list[i])
+            for i in range(0, self.rear + 1, 1):
+                print(self.list[i])
+                
+    def show_valid_single_loop(self):  # متد قبل به صورت تک حلقه
+        i = self.front
+        print(self.list[i])
+        while i != self.rear:
+            i = (i + 1) % len(self.list)  # هرجا درصد بود می چرخه
+            print(self.list[i])
+    
+    def show_invalid(self):
+        i = (self.rear + 1) % len(self.list)
+        while i != self.front:
+            print(self.list[i])
+            i = (i + 1) % len(self.list)
+            
+    def find(self, x):
+        i = self.front
+        if self.list[i] == x:
+            return i
+        while i != self.rear:
+            i = (i + 1) % len(self.list)
+            if self.list[i] == x:
+                return i
+        return -1
+                
+    def replace(self, x, y):
+        i = self.front
+        if self.list[i] == x:
+            self.list[i] = y
+        while i != self.rear:
+            i = (i + 1) % len(self.list)
+            if self.list[i] == x:
+                self.list[i] = y
+
+
+class node:  # پیوندی یک طرفه
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class linked_list:  # لینک لیست خالی با none ایجاد
+    def __init__(self):
+        self.head = None
+    
+    def insert(self, x):
+        if self.head is None:  # استسنا خالی بودن
+            a = node(x)
+            self.head = a
+        else:
+            a = node(x)  # 1گره جدید
+            c = self.head  # 2کپی
+            while c.next:  # 3 تا به اخر نرسیدی ادامه بده
+                c = c.next
+            c.next = a  # ۴وصل
+    
+    def insert_first(self, x):  # اضافه کردن اولی
+        if self.head is None:  # استسنا خالی بودت
+            self.head = node(x)  # گره جدید
+        else:
+            a = node(x)  # 1 گره جدید به نام a
+            a.next = self.head  # 2وصل به هد
+            self.head = a  # 3 جای هد عوض بشه نیاد اول
+    
+    def insert_last(self, x):  # اضافه آخری
+        if self.head is None:
+            self.head = node(x)
+        else:
+            a = node(x)  # 1
+            c = self.head  # 2
+            while c.next:  # 3 تا سی دات نکس هست برو جلو
+                c = c.next
+            c.next = a  # 4
+            
+    def insert_after(self, x, y):  # ایکس پیدا و بعدش وای اضافه کن
+        if self.head is None:
+            print('list is empty')
+            return
+        c = self.head  # کپی
+        while c:  # تا وقتی که سی هست ادامه بده
+            if c.data == x:  # میایم داخل حلقه سی
+                a = node(y)
+                a.next = c.next  # yوصل به عنصر بعد
+                c.next = a  # ایکس وصل به وای
+                return
+            c = c.next
+        print('not found')
+    
+    def insert_before(self, x, y):
+        if self.head is None:  # شرط اول خالی بودن
+            print('list is empty')
+            return
+        if self.head.data == x:  # شرط دوم قبلش جا باشه
+            self.insert_first(y)  # متد فرست صدا زد
+            return
+        c = self.head  # کپی
+        while c.next:  # تا وقتی که هست برو جلو
+            if c.next.data == x:  # خانه بعدش چک می کنه اگر ایکس بود کدهای زیر اجرا
+                a = node(y)
+                a.next = c.next
+                c.next = a
+                return
+            c = c.next
+        print('not found')
+    
+    def Del_first(self):
+        if self.head is None:
+            print('list is empty')
+            return
+        c = self.head  # کپی
+        self.head = c.next  # برو جلو
+        del c  # آزاد کردن گره اول
+    
+    def Del_last(self):
+        if self.head is None:
+            print('list is empty')  # ایز اِمپتی یعنی چک کردن اعضای لیست
+            return
+        if self.head.next is None:  # تک عضوی استسنا دوم
+            self.Del_first()
+            return
+        c = self.head
+        while c.next.next:  # دوتا بعدش چک می کنه
+            c = c.next
+        del c.next  # پاک کردن عنصر اخر
+        c.next = None  # قطع لینک ارتباط
+    
+    def Del_after(self, x):
+        if self.head is None:
+            print('list is empty')
+            return
+        if self.head.next is None:
+            print('list is empty')
+            return
+        if self.head.data == x:
+            a = self.head.next
+            self.head.next = a.next  # برای پاک کردن باید روی دوعنصر قبلی بره
+            del a
+            return
+        c = self.head
+        while c.next:
+            if c.data == x:
+                a = c.next
+                c.next = a.next
+                del a
+                return
+            c = c.next
+        print('errorx')
+        
+    def Del_befor(self, x):
+        if self.head is None:
+            print('error')
+            return
+        if self.head.next is None:
+            print('error')
+            return  
+        if self.head.data == x:
+            print('error')
+            return
+        if self.head.next.data == x:
+            self.Del_first()
+            return      
+        if self.head.next.next is None:
+            print('error2')
+            return
+        c = self.head
+        while c.next.next:
+            if c.next.next.data == x:
+                a = c.next
+                c.next = a.next
+                del a
+                return
+            c = c.next
+        print('error not x')
+        
+    def Del_x(self, x):
+        if self.head is None:
+            print('error0')
+            return
+        if self.head.next is None:
+            print('error1')
+            return
+        if self.head.data == x:
+            self.Del_first()
+            return
+        c = self.head 
+        while c.next:
+            if c.next.data == x:
+                a = c.next
+                c.next = a.next 
+                del a
+                return
+            c = c.next 
+        print('error not found')             
+                
+    def Del_all(self):
+        while self.head:
+            self.Del_first()
+
+
+class dnode:
+    def __init__(self, x):
+        self.data = x
+        self.next = None
+        self.back = None
+
+
+class dlinked_list():
+    def __init__(self):
+        self.head = None
+        
+    def Del_first(self):
+        if self.head is None:
+            print('error0')
+        else:
+            c = self.head
+            self.head = c.next
+            del c
+            if self.head:
+                self.head.back = None
+    
+    def Del_last(self):
+        if self.head is None:
+            print('error1')
+            return
+        if self.head.next is None:
+            self.Del_first()
+            return
+        c = self.head
+        while c.next.next:
+            c = c.next
+        del c.next
+        c.next = None
+    
+    def Del_after(self, x):
+        if self.head is None:
+            print('errore2')
+            return
+        c = self.head
+        while c:
+            if c.data == x:
+                if c.next:
+                    a = c.next
+                    c.next = a.next
+                    if c.next:
+                        c.next.back = c
+                    del a
+                    return
+                print('x is last')
+                return
+            c = c.next
+        print('not found')
+    
+    def Del_befor(self, x):
+        if self.head is None:
+            print('error3')
+            return
+        if self.head.data == x:
+            print('error4')
+            return
+        c = self.head
+        while c:
+            if c.data == x:
+                a = c.back
+                c.back = a.back
+                if c.back:
+                    a.back.next = c
+                else:
+                    self.head = c
+                del a
+                return
+            c = c.next
+        print('not found')
+    
+    def Del_x(self, x):
+        if self.head is None:
+            print('error5')
+            return
+        if self.head.data == x:
+            self.Del_first()
+            return
+        c = self.head
+        while c:
+            if c.data == x:
+                if c.next is None:
+                    self.Del_last()
+                    return
+                c.back.next = c.next
+                c.next.back = c.back
+                del c
+                return
+            c = c.next
+        print('not found')
+    
+    def del_all(self):
+        while self.head:
+            self.Del_first()
+    
+    def ins_first(self, x):
+        if self.head is None:
+            self.head = dnode(x)
+            return
+        a = dnode(x)
+        a.next = self.head
+        self.head.back = a
+        self.head = a
+    
+    def ins_last(self, x):
+        if self.head is None:
+            self.head = dnode(x)
+            return
+        c = self.head
+        while c.next:
+            c = c.next
+        a = dnode(x)
+        c.next = a
+        a.back = c
+    
+    def ins_after(self, x, y):
+        if self.head is None:
+            print('error6')
+            return
+        c = self.head
+        while c:
+            if c.data == x:
+                if c.next is None:
+                    self.ins_last(y)
+                    return
+                a = dnode(y)
+                a.next = c.next
+                c.next = a
+                a.next.back = a
+                a.back = c
+                return
+            c = c.next
+        print('not found')
+    
+    def ins_befor(self, x, y):
+        if self.head is None:
+            print('error7')
+            return
+        c = self.head
+        while c:
+            if c.data == x:
+                a = dnode(y)
+                a.back = c.back
+                c.back = a
+                if a.back:
+                    a.back.next = a
+                else:
+                    self.head = a
+                a.next = c
+                return
+            c = c.next
+        print('not found')
+
+
+def merge(A):
+    if len(A) > 1:       
+        mid = len(A) // 2
+        L = A[:mid]  # مرتب در چپ
+        R = A[mid:]
+        merge(L)  # ادغام چپ
+        merge(R)
+        i = j = k = 0
+        while i < len(L) and j < len(R):  # مقایسه
+            if L[i] < R[j]:
+                A[k] = L[i]
+                i += 1
+                k += 1
+            else:
+                A[k] = R[j]
+                j += 1
+                k += 1
+        while i < len(L):
+            A[k] = L[i]
+            i += 1
+            k += 1
+        while j < len(R):
+            A[k] = R[j]
+            k += 1
+            j += 1         
+
+
+def Quick(A, Low, high):
+    if Low < high:
+        pi = partition(A, Low, high)
+        Quick(A, Low, pi - 1)
+        Quick(A, pi + 1, high)
+
+
+def partition(A, Low, high):
+    pivot = A[high]
+    i = Low - 1
+    for j in range(Low, high):
+        if A[j] < pivot:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[high] = A[high], A[i + 1]
+    return i + 1
+
+
+def inorder(root):  # تابع بازگشتی
+    if root is None:
+        return
+    inorder(root.Lchild)
+    print(root.value)
+    inorder(root.Rchild)
+
+
+def height(root):  # ارتفاع درخت باینری
+    if root is None:
+        return 0
+    return max(height(root.Lchild), height(root.Rchild)) + 1       
+
+
+def count_leaves(root):  # تابع بازگشتی که تعداد برگ های یک درخت دودویی را محاسبه کند
+    if root is None:
+        return 0
+    if root.Rchild is None and root.Lchild is None:
+        return 1
+    return count_leaves(root.Lchild) + count_leaves(root.Rchild)
+
+
+def count_Nodes1D(root):  # تابع بازگشتی گره های درجه یک درخت باینری محاسبه کند
+    if root is None:
+        return 0
+    if root.Rchild is None and root.Lchild is not None:
+        return 1 + count_Nodes1D(root.Lchild)
+    if root.Rchild is not None and root.Lchild is None:
+        return 1 + count_Nodes1D(root.Rchild)
+    if root.Rchild is None and root.Lchild is None:
+        return 0
+    return count_Nodes1D(root.Rchild) + count_Nodes1D(root.Lchild)
+
+
+def sum_T2(root):  # مجموع مقادیر گره
+    if root is None:
+        return 0
+    return sum_T2(root.Lchild) + sum_T2(root.Rchild) + root.value                                                                                       
+                 
+def BFS(start, graph):
+    queue = [start]
+    visited = set([start])
+    while queue:
+        vertex = queue.pop(0)
+        for ne in graph[vertex]:
+            if ne not in visited:
+                visited.add(ne)
+                queue.append(ne)
+    return visited
+
+# qeue=[],[ B,C],[D,C],[D,C,E],[C,E],[C,E,F]
+# visit=[A],[A,B,C,D],[A,B,C,D,E],[A,B,C,D,E,F]
+
+def DFS(start, graph, visited):  # چون زیاد صدا میزنه ویزیت میزاریم
+    visited[start] = True
+    for ne in graph[start]:
+        if not visited[ne]:  # اگر تکراری بود
+            DFS(ne, graph, visited)
+ 
+def sort1(A):
+    B = [0] * len(A)
+    for j in range(len(A)):  # از یک تا اخر مقایسه
+        min_val = A[0]
+        k = 0
+        for i in range(1, len(A)):
+            if A[i] < min_val:
+                min_val = A[i]
+                k = i
+        B[j] = min_val
+        A[k] = float('inf')
+    return B                                 
+                       
+
+def Bubble(A):
+    for i in range(len(A) - 1):
+        for j in range(len(A) - 1):
+            if A[j] > A[j + 1]:
+                A[j], A[j + 1] = A[j + 1], A[j]    
+                                
+
+def selection(A):
+    for i in range(len(A) - 1):
+        k = i
+        for j in range(i + 1, len(A), 1):
+            if A[j] < A[k]:
+                k = j
+        A[i], A[k] = A[k], A[i]
